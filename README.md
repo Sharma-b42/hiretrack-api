@@ -121,3 +121,8 @@ hiretrack_db (PostgreSQL)
    ```
 4. Access the interactive API interface at:
    `http://localhost:8080/swagger-ui/index.html`
+
+# Live Deployment
+- **Interactive Swagger UI:** [Live API Testing Dashboard](https://hiretrack-api-zpt1.onrender.com/swagger-ui/index.html)
+- **Base URL:** `https://hiretrack-api-zpt1.onrender.com`
+- **Database:** Neon Cloud Serverless PostgreSQL (AWS US-East)
