@@ -11,6 +11,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Date;
 import java.util.function.Function;
 
+@SuppressWarnings("null")
 @Service
 public class JwtService {
 

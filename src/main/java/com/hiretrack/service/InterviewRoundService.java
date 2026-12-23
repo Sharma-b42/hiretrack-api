@@ -9,6 +9,7 @@ import com.hiretrack.repository.InterviewRoundRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.cache.annotation.CacheEvict;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -21,6 +22,7 @@ public class InterviewRoundService {
     private final InterviewRoundRepository interviewRoundRepository;
     private final ApplicationService applicationService;
 
+    @CacheEvict(value = "pipelineAnalytics", allEntries = true)
     @Transactional
     public InterviewRoundDto.Response scheduleRound(InterviewRoundDto.Request request) {
         Application application = applicationService.getApplicationEntity(request.getApplicationId());
@@ -36,8 +38,7 @@ public class InterviewRoundService {
                     conflict.getConflictingRound(),
                     conflict.getConflictingCompany(),
                     conflict.getConflictingStartTime(),
-                    conflict.getConflictingEndTime()
-            ));
+                    conflict.getConflictingEndTime()));
         }
 
         InterviewRound round = InterviewRound.builder()
@@ -55,11 +56,14 @@ public class InterviewRoundService {
 
     /**
      * DSA Interval Overlap Algorithm:
-     * Checks if [newStart, newEnd] collides with any existing scheduled interview rounds.
+     * Checks if [newStart, newEnd] collides with any existing scheduled interview
+     * rounds.
      */
     @Transactional(readOnly = true)
-    public ScheduleConflictResponseDto checkConflict(LocalDateTime newStart, LocalDateTime newEnd, Long excludeRoundId) {
-        // Query candidate rounds within a 24-hour buffer window for optimal DB index usage
+    public ScheduleConflictResponseDto checkConflict(LocalDateTime newStart, LocalDateTime newEnd,
+            Long excludeRoundId) {
+        // Query candidate rounds within a 24-hour buffer window for optimal DB index
+        // usage
         LocalDateTime windowStart = newStart.minusDays(1);
         LocalDateTime windowEnd = newEnd.plusDays(1);
 

@@ -9,6 +9,7 @@ import com.hiretrack.repository.ApplicationRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.cache.annotation.CacheEvict;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -20,6 +21,7 @@ public class ApplicationService {
     private final ApplicationRepository applicationRepository;
     private final CompanyService companyService;
 
+    @CacheEvict(value = "pipelineAnalytics", allEntries = true)
     @Transactional
     public ApplicationDto.Response createApplication(ApplicationDto.Request request) {
         Company company = companyService.getCompanyEntity(request.getCompanyId());
@@ -50,6 +52,7 @@ public class ApplicationService {
         return mapToResponse(application);
     }
 
+    @CacheEvict(value = "pipelineAnalytics", allEntries = true)
     @Transactional
     public ApplicationDto.Response updateStatus(Long id, ApplicationStatus newStatus) {
         Application application = getApplicationEntity(id);
