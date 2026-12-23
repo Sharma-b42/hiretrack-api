@@ -65,5 +65,5 @@ $env:PORT="8081"
 | `POST` | `/api/v1/ai/analyze-resume` | Bearer JWT | AI Resume-to-JD structured match analysis |
 
 ## Live Demo
-* **Swagger UI:** https://hiretrack-api-zpt1.onrender.com/swagger-ui/index.html *(free tier — may take ~50s to wake up)*
-* **API Base URL:** https://hiretrack-api-zpt1.onrender.com *(JWT-protected; root `/` returns 403)*
+* **Interactive API Docs (Swagger UI):** https://hiretrack-api-zpt1.onrender.com/swagger-ui/index.html *(free tier — may take ~50s to wake up)*
+* **API Base URL:** `https://hiretrack-api-zpt1.onrender.com` *(JWT-protected endpoints; paste into Postman)*
